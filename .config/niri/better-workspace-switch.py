@@ -6,10 +6,13 @@
 # ]
 # ///
 
-import re
-import platformdirs
 import json
+import os
+import re
 import subprocess
+import sys
+import tempfile
+import platformdirs
 
 NIRI_CONFIG_DIR = platformdirs.user_config_path("niri")
 NIRI_CONFIG_FILE = NIRI_CONFIG_DIR / "config.kdl"
@@ -33,12 +36,32 @@ def stream_niri_events():
         for line in process.stdout:
             event_data = json.loads(line.strip())
             key, val = next(iter(event_data.items()))
-            if not key == "OverviewOpenedOrClosed":
+            if key != "OverviewOpenedOrClosed":
                 continue
+
             config_text = NIRI_CONFIG_FILE.read_text()
             active = (WS_CONFIG_OFF.name, WS_CONFIG_ON.name)[val["is_open"]]
-            config_text = re.sub(r'(include ").+(")', f"\\1{active}\\2", config_text)
-            NIRI_CONFIG_FILE.write_text(config_text)
+            new_config_text = re.sub(r'(include ").+(")', f"\\1{active}\\2", config_text)
+
+            # Prevent wiping the file if substitution fails or yields empty content
+            if not new_config_text or len(new_config_text) < 10:
+                print("Error: Generated config is empty or invalid. Skipping write.", file=sys.stderr)
+                continue
+
+            # Atomic write via temporary file in the same directory + fsync + os.replace
+            temp_fd, temp_path = tempfile.mkstemp(dir=NIRI_CONFIG_DIR, text=True)
+            try:
+                with os.fdopen(temp_fd, "w", encoding="utf-8") as f:
+                    f.write(new_config_text)
+                    f.flush()
+                    os.fsync(f.fileno())
+                os.replace(temp_path, NIRI_CONFIG_FILE)
+            except Exception as e:
+                print(f"Failed to write config safely: {e}", file=sys.stderr)
+                if os.path.exists(temp_path):
+                    os.unlink(temp_path)
+                continue
+
             subprocess.run(["niri", "msg", "action", "load-config-file"])
     except KeyboardInterrupt:
         print("\nStopping event stream listener.")

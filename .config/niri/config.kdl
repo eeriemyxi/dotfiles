@@ -38,7 +38,7 @@ spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
 spawn-at-startup "fish" "-c" "hga --fix"
 // spawn-at-startup "archup" "loop"
 spawn-at-startup "npx" "-y" "arrpc"
-spawn-at-startup "logoutdaemon"
+// spawn-at-startup "logoutdaemon"
 
 // spawn-at-startup "sh" "-c" "sleep 5 && pw-play '/home/myxi/Music/Windows 11 startup sound.wav'"
 
@@ -506,8 +506,10 @@ binds {
 
     Mod+Page_Down      { focus-workspace-down; }
     Mod+Page_Up        { focus-workspace-up; }
-    // Mod+O              { focus-workspace-down; }
-    // Mod+I              { focus-workspace-up; }
+    Mod+U              { focus-workspace 1; }
+    Mod+I              { focus-workspace 2; }
+    Mod+O              { focus-workspace 3; }
+    Mod+P              { focus-workspace 4; }
 
     Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
     Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
@@ -568,16 +570,16 @@ binds {
     // For example, with 2 workspaces + 1 empty, indices 3, 4, 5 and so on
     // will all refer to the 3rd workspace.
 
-    Mod+1 { focus-workspace 6; }
-    Mod+2 { focus-workspace 7; }
-    Mod+3 { focus-workspace 8; }
-    Mod+4 { focus-workspace 9; }
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
     Mod+5 { focus-workspace 5; }
     Mod+6 { focus-workspace 6; }
-    Mod+7 { focus-workspace 1; }
-    Mod+8 { focus-workspace 2; }
-    Mod+9 { focus-workspace 3; }
-    Mod+0 { focus-workspace 4; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
 
     Mod+Ctrl+1 { move-column-to-workspace 1; }
     Mod+Ctrl+2 { move-column-to-workspace 2; }

@@ -43,3 +43,7 @@ export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 
 export XCURSOR_THEME=Bibata-Modern-Ice
 export XCURSOR_SIZE=24
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/myxi/.local/bin:$PATH"

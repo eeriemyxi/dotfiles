@@ -13,6 +13,7 @@ local plugins = {
   gh "echasnovski/mini.files",
   gh "ibhagwan/fzf-lua",
   gh "lewis6991/gitsigns.nvim",
+  gh "m-demare/attempt.nvim",
   -- gh "pocco81/auto-save.nvim",
   gh "folke/which-key.nvim",
   gh "folke/flash.nvim",
@@ -57,6 +58,7 @@ local which_key_lib = require("which-key")
 local trim_lib = require("trim")
 local tiny_cmdline_lib = require("tiny-cmdline")
 local baleia_lib = require("baleia")
+local attempt_lib = require('attempt')
 
 vim.g.mapleader = " "
 
@@ -563,8 +565,11 @@ set("n", "<leader>fr", fr, { desc = "Find Recent Files" })
 
 trim_lib.setup {
   ft_blocklist = { "gitcommit" },
-  trim_current_line = false,
+  trim_on_write = false,
+  trim_highlight = true
 }
+
+set("n", "<leader>t", "<cmd>Trim<CR>")
 
 vim.lsp.config('tsgo', {
   cmd = { "tsc", "--lsp", "--stdio" },
@@ -609,7 +614,7 @@ vim.api.nvim_create_user_command("Todos", function()
   local root = project_lib.get_project_root() or prev_cwd
 
   vim.api.nvim_set_current_dir(root)
-  vim.g.compile_command = [[rg --vimgrep "@(TODO|FIXME|BUG|HACK)"]]
+  vim.g.compile_command = [[rg --vimgrep "@(TODO|FIXME|BUG|HACK)" .]]
   vim.cmd("vert Compile")
   vim.api.nvim_set_current_dir(prev_cwd)
   vim.g.compile_command = prev_cmd
@@ -657,3 +662,13 @@ require('arrow').setup({
 require('mini.align').setup()
 
 require("presence").setup()
+
+attempt_lib.setup()
+
+set('n', '<leader>an', attempt_lib.new_select)        -- new attempt, selecting extension
+set('n', '<leader>ai', attempt_lib.new_input_ext)     -- new attempt, inputing extension
+set('n', '<leader>ar', attempt_lib.run)               -- run attempt
+set('n', '<leader>ad', attempt_lib.delete_buf)        -- delete attempt from current buffer
+set('n', '<leader>ac', attempt_lib.rename_buf)        -- rename attempt from current buffer
+set('n', '<leader>al', attempt_lib.open_select) -- use ui.select instead of telescope/snacks.nvim
+
