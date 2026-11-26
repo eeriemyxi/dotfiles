@@ -85,7 +85,7 @@ input {
 
     mouse {
       accel-speed 1.0
-      scroll-factor 2.0
+      // scroll-factor 2.0
       scroll-method "on-button-down"
       middle-emulation
     }
@@ -687,6 +687,21 @@ binds {
     // Alt+Space {spawn "fuzzel" "--list-executables-in-path";}
     Alt+Space {spawn "fuzzel";}
 
+    // Free chords (unused by this config, prefix ! to mark as used)
+    // Mod+Shift free: !A B C D E G M N S U V W X Y Z | 0-9 Tab Space BackSpace Return
+    //   Escape Delete Insert Home End BracketRight Comma Period Semicolon F1-F12
+    // Mod+Ctrl free: A B C D E G M N P Q S T U V W X Y Z | 0 Tab Space BackSpace
+    //   Return Escape Delete Insert BracketRight Comma Period Slash Minus Equal F1-F12
+    // Both free: A B C D E G M N S U V W X Y Z | digits 0-9 Tab Space BackSpace
+    //   Return Escape Delete Insert BracketRight Comma Period F1-F12
+    // Taken, Mod+Shift: Slash Left Down Up Right H J K L I O R F T Q P
+    //   Page_Up Page_Down Minus Equal WheelScrollUp/Down
+    // Taken, Mod+Ctrl: Left Down Up Right H J K L I O R F Home End Page_Up Page_Down
+    //   WheelScroll* 1-9 Semicolon BracketLeft
+    // Mod = Super on a TTY. Layout us index 0 (QWERTY), so letters are physical keys.
+
     Mod+Alt+H {spawn "fish" "-c" "hga";}
-    Mod+Alt+M {spawn "qalculate-qt";}
+    Mod+Shift+A {spawn "fish" "-c" "murmur";}
+    Mod+Alt+M {spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";}
 }
+

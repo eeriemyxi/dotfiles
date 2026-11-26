@@ -36,7 +36,7 @@ export PATH=$HOME/.local/bin:$PATH
 export PATH=/var/lib/flatpak/exports/bin:$PATH
 
 # Wine
-export WINEPREFIX=$HOME/.wineprefixes/dev
+export WINEPREFIX=$HOME/.wineprefixes/home
 export WINEARCH=win64
 
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"

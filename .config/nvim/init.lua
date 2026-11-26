@@ -9,7 +9,7 @@ local plugins = {
   gh "sainnhe/gruvbox-material",
   gh "nvim-treesitter/nvim-treesitter",
   gh "neovim/nvim-lspconfig",
-  gh "jake-stewart/multicursor.nvim",
+  -- gh "jake-stewart/multicursor.nvim",
   gh "echasnovski/mini.files",
   gh "ibhagwan/fzf-lua",
   gh "lewis6991/gitsigns.nvim",
@@ -50,7 +50,7 @@ local lualine_lib = require("lualine")
 local mason_lib = require("mason")
 local mason_lspconfig_lib = require("mason-lspconfig")
 local mini_files_lib = require("mini.files")
-local multicursor_lib = require("multicursor-nvim")
+-- local multicursor_lib = require("multicursor-nvim")
 local neogit_lib = require("neogit")
 local neoscroll_lib = require("neoscroll")
 local project_lib = require("project")
@@ -400,42 +400,42 @@ gitsigns_lib.setup {
   end,
 }
 
-multicursor_lib.setup {}
-
-set({ "n", "x" }, "<up>", function() multicursor_lib.lineAddCursor(-1) end)
-set({ "n", "x" }, "<down>", function() multicursor_lib.lineAddCursor(1) end)
-set({ "n", "x" }, "<leader><up>", function() multicursor_lib.lineSkipCursor(-1) end)
-set({ "n", "x" }, "<leader><down>", function() multicursor_lib.lineSkipCursor(1) end)
-set({ "n", "x" }, "<leader>n", function() multicursor_lib.matchAddCursor(1) end)
-set({ "n", "x" }, "<leader>s", function() multicursor_lib.matchSkipCursor(1) end)
-set({ "n", "x" }, "<leader>N", function() multicursor_lib.matchAddCursor(-1) end)
-set({ "n", "x" }, "<leader>S", function() multicursor_lib.matchSkipCursor(-1) end)
-set("n", "<c-leftmouse>", multicursor_lib.handleMouse)
-set("n", "<c-leftdrag>", multicursor_lib.handleMouseDrag)
-set("n", "<c-leftrelease>", multicursor_lib.handleMouseRelease)
-set({ "n", "x" }, "<c-q>", multicursor_lib.toggleCursor)
-
-multicursor_lib.addKeymapLayer(function(layerSet)
-  layerSet({ "n", "x" }, "<left>", multicursor_lib.prevCursor)
-  layerSet({ "n", "x" }, "<right>", multicursor_lib.nextCursor)
-  layerSet({ "n", "x" }, "<leader>x", multicursor_lib.deleteCursor)
-
-  layerSet("n", "<esc>", function()
-    if not multicursor_lib.cursorsEnabled() then
-      multicursor_lib.enableCursors()
-    else
-      multicursor_lib.clearCursors()
-    end
-  end)
-end)
-
-hl(0, "MultiCursorCursor", { reverse = true })
-hl(0, "MultiCursorVisual", { link = "Visual" })
-hl(0, "MultiCursorSign", { link = "SignColumn" })
-hl(0, "MultiCursorMatchPreview", { link = "Search" })
-hl(0, "MultiCursorDisabledCursor", { reverse = true })
-hl(0, "MultiCursorDisabledVisual", { link = "Visual" })
-hl(0, "MultiCursorDisabledSign", { link = "SignColumn" })
+-- multicursor_lib.setup {}
+--
+-- set({ "n", "x" }, "<up>", function() multicursor_lib.lineAddCursor(-1) end)
+-- set({ "n", "x" }, "<down>", function() multicursor_lib.lineAddCursor(1) end)
+-- set({ "n", "x" }, "<leader><up>", function() multicursor_lib.lineSkipCursor(-1) end)
+-- set({ "n", "x" }, "<leader><down>", function() multicursor_lib.lineSkipCursor(1) end)
+-- set({ "n", "x" }, "<leader>n", function() multicursor_lib.matchAddCursor(1) end)
+-- set({ "n", "x" }, "<leader>s", function() multicursor_lib.matchSkipCursor(1) end)
+-- set({ "n", "x" }, "<leader>N", function() multicursor_lib.matchAddCursor(-1) end)
+-- set({ "n", "x" }, "<leader>S", function() multicursor_lib.matchSkipCursor(-1) end)
+-- set("n", "<c-leftmouse>", multicursor_lib.handleMouse)
+-- set("n", "<c-leftdrag>", multicursor_lib.handleMouseDrag)
+-- set("n", "<c-leftrelease>", multicursor_lib.handleMouseRelease)
+-- set({ "n", "x" }, "<c-q>", multicursor_lib.toggleCursor)
+--
+-- multicursor_lib.addKeymapLayer(function(layerSet)
+--   layerSet({ "n", "x" }, "<left>", multicursor_lib.prevCursor)
+--   layerSet({ "n", "x" }, "<right>", multicursor_lib.nextCursor)
+--   layerSet({ "n", "x" }, "<leader>x", multicursor_lib.deleteCursor)
+--
+--   layerSet("n", "<esc>", function()
+--     if not multicursor_lib.cursorsEnabled() then
+--       multicursor_lib.enableCursors()
+--     else
+--       multicursor_lib.clearCursors()
+--     end
+--   end)
+-- end)
+--
+-- hl(0, "MultiCursorCursor", { reverse = true })
+-- hl(0, "MultiCursorVisual", { link = "Visual" })
+-- hl(0, "MultiCursorSign", { link = "SignColumn" })
+-- hl(0, "MultiCursorMatchPreview", { link = "Search" })
+-- hl(0, "MultiCursorDisabledCursor", { reverse = true })
+-- hl(0, "MultiCursorDisabledVisual", { link = "Visual" })
+-- hl(0, "MultiCursorDisabledSign", { link = "SignColumn" })
 
 vim.g.compile_mode = {
   use_pseudo_terminal = false,
@@ -672,3 +672,7 @@ set('n', '<leader>ad', attempt_lib.delete_buf)        -- delete attempt from cur
 set('n', '<leader>ac', attempt_lib.rename_buf)        -- rename attempt from current buffer
 set('n', '<leader>al', attempt_lib.open_select) -- use ui.select instead of telescope/snacks.nvim
 
+vim.keymap.set("n", "<leader>mc", function()
+  local ns = vim.api.nvim_create_namespace("nvim.multicursor")
+  vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+end, { desc = "Clear multicursors" })

@@ -231,3 +231,8 @@ zoxide init fish | source
 
 # Added by Antigravity CLI installer
 set -gx PATH "/home/myxi/.local/bin" $PATH
+
+fnm env --use-on-cd --resolve-engines=false --shell fish | source
+
+# Hermes Agent command
+fish_add_path "$HOME/.local/bin"
