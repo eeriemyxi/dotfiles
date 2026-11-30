@@ -16,3 +16,5 @@ archives/
 .config/fish/fishd*
 boot
 reboot
+
+.local/bin/
