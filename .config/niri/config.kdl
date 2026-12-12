@@ -36,6 +36,8 @@ spawn-at-startup "easyeffects" "-w" "--service-mode"
 spawn-at-startup "lxqt-policykit-agent"
 spawn-at-startup "wl-paste" "--watch" "cliphist" "store"
 spawn-at-startup "fish" "-c" "hga --fix"
+spawn-at-startup "inferhub"
+
 // spawn-at-startup "archup" "loop"
 spawn-at-startup "npx" "-y" "arrpc"
 // spawn-at-startup "logoutdaemon"
