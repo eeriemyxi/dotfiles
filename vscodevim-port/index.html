@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="generator" content="mkdocs-1.5.3, mkdocs-terminal-4.8.0">
+    
+    <meta name="description" content="All the notes that I may need for my setup time to time."> 
+    
+    <meta name="author" content="myxi"> 
+    <link rel="icon" type="image/png" sizes="192x192" href="../img/android-chrome-192x192.png" />
+<link rel="icon" type="image/png" sizes="512x512" href="../img/android-chrome-512x512.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="../img/apple-touch-icon.png" />
+<link rel="shortcut icon" type="image/png" sizes="48x48" href="../img/favicon.ico" />
+<link rel="icon" type="image/png" sizes="16x16" href="../img/favicon-16x16.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32x32.png" />
+
+
+    
+ 
+<title>nvim → VSCodeVim port list - Documentation</title>
+
+
+<link href="../css/fontawesome/css/fontawesome.min.css" rel="stylesheet">
+<link href="../css/fontawesome/css/solid.min.css" rel="stylesheet">
+<link href="../css/normalize.css" rel="stylesheet">
+<link href="../css/terminal.css" rel="stylesheet">
+<link href="../css/theme.css" rel="stylesheet">
+<link href="../css/theme.tile_grid.css" rel="stylesheet">
+<link href="../css/theme.footer.css" rel="stylesheet">
+<!-- gruvbox_dark color palette -->
+<link href="../css/palettes/gruvbox_dark.css" rel="stylesheet">
+
+<!-- page layout -->
+<style>
+/* initially set page layout to a one column grid */
+.terminal-mkdocs-main-grid {
+    display: grid;
+    grid-column-gap: 1.4em;
+    grid-template-columns: auto;
+    grid-template-rows: auto;
+}
+
+/*  
+*   when side navigation is not hidden, use a two column grid.  
+*   if the screen is too narrow, fall back to the initial one column grid layout.
+*   in this case the main content will be placed under the navigation panel. 
+*/
+@media only screen and (min-width: 70em) {
+    .terminal-mkdocs-main-grid {
+        grid-template-columns: 4fr 9fr;
+    }
+}</style>
+
+<!-- cursor_animation override -->
+<style>
+  #mkdocs-terminal-site-name.terminal-prompt::after {
+      display: none;
+  }
+</style>
+
+    
+    <link href="../css/extra.css" rel="stylesheet">  
+    
+    
+
+    
+    <!-- search css support -->
+<link href="../css/search/bootstrap-modal.css" rel="stylesheet">
+<!-- search scripts -->
+<script>
+    var base_url = "..",
+    shortcuts = "{}";
+</script>
+<script src="../js/jquery/jquery-1.10.1.min.js" defer></script>
+<script src="../js/bootstrap/bootstrap.min.js" defer></script>
+<script src="../js/mkdocs/base.js" defer></script>
+    
+    
+    
+    
+    <script src="../search/main.js"></script>
+    
+
+    
+</head>
+
+<body class="terminal"><div class="container">
+    <div class="terminal-nav">
+        <header class="terminal-logo">
+            <div id="mkdocs-terminal-site-name" class="logo terminal-prompt"><a href="/" class="no-style">Documentation</a></div>
+        </header>
+        
+        <nav class="terminal-menu">
+            
+            <ul vocab="https://schema.org/" typeof="BreadcrumbList">
+                
+                
+                <li property="itemListElement" typeof="ListItem">
+                    <a href=".." class="menu-item " property="item" typeof="WebPage">
+                        <span property="name">Home</span>
+                    </a>
+                    <meta property="position" content="0">
+                </li>
+                
+                
+                <li property="itemListElement" typeof="ListItem">
+                    <a href="../neovim/" class="menu-item " property="item" typeof="WebPage">
+                        <span property="name">Neovim</span>
+                    </a>
+                    <meta property="position" content="1">
+                </li>
+                
+                
+                <li property="itemListElement" typeof="ListItem">
+                    <a href="../kakoune/" class="menu-item " property="item" typeof="WebPage">
+                        <span property="name">Kakoune</span>
+                    </a>
+                    <meta property="position" content="2">
+                </li>
+                
+                
+                <li property="itemListElement" typeof="ListItem">
+                    <a href="../emacs/" class="menu-item " property="item" typeof="WebPage">
+                        <span property="name">Emacs</span>
+                    </a>
+                    <meta property="position" content="3">
+                </li>
+                
+                
+                <li property="itemListElement" typeof="ListItem">
+                    <a href="../xfce/" class="menu-item " property="item" typeof="WebPage">
+                        <span property="name">Xfce 4</span>
+                    </a>
+                    <meta property="position" content="4">
+                </li>
+                
+                
+                <li property="itemListElement" typeof="ListItem">
+                    <a href="../linux/" class="menu-item " property="item" typeof="WebPage">
+                        <span property="name">Linux</span>
+                    </a>
+                    <meta property="position" content="5">
+                </li>
+                
+                    
+                    
+
+
+<li property="itemListElement" typeof="ListItem">
+    <a href="#" class="menu-item" data-toggle="modal" data-target="#mkdocs_search_modal" property="item" typeof="SearchAction">
+        <i aria-hidden="true" class="fa fa-search"></i> <span property="name">Search</span>
+    </a>
+    <meta property="position" content="6">
+</li>
+                    
+            </ul>
+            
+        </nav>
+    </div>
+</div>
+        
+    <div class="container">
+        <div class="terminal-mkdocs-main-grid"><aside id="terminal-mkdocs-side-panel"><nav>
+    <ul class="terminal-mkdocs-side-nav-items">
+        
+          <li class="terminal-mkdocs-side-nav-li">
+    
+    
+    
+        
+        
+            <a class="terminal-mkdocs-side-nav-item" href="..">Home</a>
+        
+    
+    
+    
+       </li>
+        
+          <li class="terminal-mkdocs-side-nav-li">
+    
+    
+    
+        
+        
+            <a class="terminal-mkdocs-side-nav-item" href="../neovim/">Neovim</a>
+        
+    
+    
+    
+       </li>
+        
+          <li class="terminal-mkdocs-side-nav-li">
+    
+    
+    
+        
+        
+            <a class="terminal-mkdocs-side-nav-item" href="../kakoune/">Kakoune</a>
+        
+    
+    
+    
+       </li>
+        
+          <li class="terminal-mkdocs-side-nav-li">
+    
+    
+    
+        
+        
+            <a class="terminal-mkdocs-side-nav-item" href="../emacs/">Emacs</a>
+        
+    
+    
+    
+       </li>
+        
+          <li class="terminal-mkdocs-side-nav-li">
+    
+    
+    
+        
+        
+            <a class="terminal-mkdocs-side-nav-item" href="../xfce/">Xfce 4</a>
+        
+    
+    
+    
+       </li>
+        
+          <li class="terminal-mkdocs-side-nav-li">
+    
+    
+    
+        
+        
+            <a class="terminal-mkdocs-side-nav-item" href="../linux/">Linux</a>
+        
+    
+    
+    
+       </li>
+        
+    </ul>
+</nav><hr>
+<nav>
+    <ul>
+        <li><a href="#nvim-vscodevim-port-list">nvim → VSCodeVim port list</a></li>
+        <li><a href="#base-settings">Base settings</a></li><li><a href="#direct-ports-settingsjson-per-mode-key-bindings">Direct ports (settings.json, per-mode key bindings)</a></li><li><a href="#needs-keybindingsjson-vimremap-ctrlshift-combos-not-accepted-in-vimkeybindings">Needs keybindings.json (vim.remap) — Ctrl+Shift combos not accepted in vim.*KeyBindings</a></li><li><a href="#not-portable-skip">Not portable / skip</a></li><li><a href="#verified">Verified</a></li>
+    </ul>
+</nav>
+</aside>
+            <main id="terminal-mkdocs-main-content">
+    
+    
+    
+    
+    
+
+<section id="mkdocs-terminal-content">
+    <h1 id="nvim-vscodevim-port-list">nvim → VSCodeVim port list</h1>
+<p>Status: <strong>applied</strong> (VSCodeVim 1.33.1). Files touched outside this repo:
+<code>~/.config/Code/User/settings.json</code> (backup: <code>settings.json.bak</code>) and
+<code>~/.config/Code/User/keybindings.json</code>.</p>
+<p>Source: <code>.config/nvim/lua/config/keymaps.lua</code>, <code>init.lua</code>, <code>lua/config/options.lua</code>,
+plugin files skimmed for extra maps.</p>
+<p>Known tradeoffs after applying:
+- <code>H</code>/<code>L</code> no longer jump to viewport top/bottom (normal, visual, operator-pending).
+- <code>ctrl+shift+k</code> (delete line) overridden by "move editor group up" in normal mode only.
+- <code>&lt;C-j&gt;</code>/<code>&lt;C-k&gt;</code>/<code>&lt;C-h&gt;</code>/<code>&lt;C-l&gt;</code> no longer do their vim defaults in normal mode.
+- <code>&lt;C-Backspace&gt;</code> will be a no-op if vscodevim never receives the key event.
+- <code>ctrl+shift+*</code> moved to <code>keybindings.json</code>: <code>vim.remap</code> can't express editor-group moves.</p>
+<h2 id="base-settings">Base settings</h2>
+<table>
+<thead>
+<tr>
+<th>nvim (<code>options.lua</code>)</th>
+<th>VSCodeVim setting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vim.g.mapleader = " "</code></td>
+<td><code>"vim.leader": "&lt;space&gt;"</code></td>
+</tr>
+<tr>
+<td><code>opt.clipboard = "unnamedplus"</code></td>
+<td><code>"vim.useSystemClipboard": true</code></td>
+</tr>
+<tr>
+<td>(nvim hlsearch + <code>&lt;leader&gt;H</code> reset)</td>
+<td><code>"vim.hlsearch": true</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="direct-ports-settingsjson-per-mode-key-bindings">Direct ports (<code>settings.json</code>, per-mode key bindings)</h2>
+<table>
+<thead>
+<tr>
+<th>nvim</th>
+<th>mode</th>
+<th>VSCodeVim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>]&lt;Space&gt;</code> add line below</td>
+<td>n</td>
+<td><code>before ["]","&lt;Space&gt;"]</code>, <code>after ["o","&lt;Esc&gt;","k"]</code></td>
+</tr>
+<tr>
+<td><code>[&lt;Space&gt;</code> add line above</td>
+<td>n</td>
+<td><code>before ["[","&lt;Space&gt;"]</code>, <code>after ["O","&lt;Esc&gt;","j"]</code></td>
+</tr>
+<tr>
+<td><code>kj</code> → Esc</td>
+<td>i</td>
+<td><code>before ["k","j"]</code>, <code>after ["&lt;Esc&gt;"]</code> (<strong>already in your settings</strong>)</td>
+</tr>
+<tr>
+<td><code>&lt;C-Backspace&gt;</code> → <code>&lt;C-w&gt;</code></td>
+<td>i</td>
+<td><code>before ["&lt;C-Backspace&gt;"]</code>, <code>after ["&lt;C-w&gt;"]</code> (may need <code>keybindings.json</code> + <code>vim.remap</code> if VS Code swallows it)</td>
+</tr>
+<tr>
+<td><code>H</code> → <code>^</code>, <code>L</code> → <code>$</code></td>
+<td>n,v</td>
+<td><code>after ["^"]</code> / <code>["$"]</code>; also <code>operatorPendingModeKeyBindings</code> for <code>dH</code>/<code>yL</code>. Costs native <code>H</code>/<code>L</code> viewport jumps.</td>
+</tr>
+<tr>
+<td><code>&lt;leader&gt;H</code> nohlsearch</td>
+<td>n</td>
+<td><code>commands [":nohl"]</code> (vscodevim accepts <code>:nohl</code>)</td>
+</tr>
+<tr>
+<td><code>&lt;leader&gt;sv</code> vsplit</td>
+<td>n</td>
+<td><code>commands ["workbench.action.splitEditorRight"]</code></td>
+</tr>
+<tr>
+<td><code>&lt;leader&gt;sh</code> split</td>
+<td>n</td>
+<td><code>commands ["workbench.action.splitEditorDown"]</code></td>
+</tr>
+<tr>
+<td><code>&lt;leader&gt;sx</code> close</td>
+<td>n</td>
+<td><code>commands ["workbench.action.closeActiveEditor"]</code></td>
+</tr>
+<tr>
+<td><code>&lt;leader&gt;B</code> bdelete</td>
+<td>n</td>
+<td><code>commands ["workbench.action.closeActiveEditor"]</code></td>
+</tr>
+<tr>
+<td><code>&lt;leader&gt;q</code> quit</td>
+<td>n</td>
+<td><code>commands ["workbench.action.closeActiveEditor"]</code></td>
+</tr>
+<tr>
+<td><code>&lt;leader&gt;&lt;leader&gt;</code> alt buffer</td>
+<td>n</td>
+<td><code>commands ["workbench.action.openPreviousRecentlyUsedEditor"]</code></td>
+</tr>
+<tr>
+<td><code>&lt;C-h/j/k/l&gt;</code> window focus</td>
+<td>n</td>
+<td><code>commands ["workbench.action.focus{Left,Down,Up,Right}Group"]</code></td>
+</tr>
+<tr>
+<td><code>grf</code> LSP format</td>
+<td>n</td>
+<td><code>commands ["editor.action.formatDocument"]</code> (or native <code>=</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="needs-keybindingsjson-vimremap-ctrlshift-combos-not-accepted-in-vimkeybindings">Needs <code>keybindings.json</code> (<code>vim.remap</code>) — Ctrl+Shift combos not accepted in <code>vim.*KeyBindings</code></h2>
+<table>
+<thead>
+<tr>
+<th>nvim</th>
+<th>command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;C-S-h&gt;</code></td>
+<td><code>workbench.action.moveActiveEditorGroupLeft</code></td>
+</tr>
+<tr>
+<td><code>&lt;C-S-j&gt;</code></td>
+<td><code>workbench.action.moveActiveEditorGroupDown</code></td>
+</tr>
+<tr>
+<td><code>&lt;C-S-k&gt;</code></td>
+<td><code>workbench.action.moveActiveEditorGroupUp</code></td>
+</tr>
+<tr>
+<td><code>&lt;C-S-l&gt;</code></td>
+<td><code>workbench.action.moveActiveEditorGroupRight</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="not-portable-skip">Not portable / skip</h2>
+<ul>
+<li><code>&lt;leader&gt;d</code> → <code>&lt;C-w&gt;</code>: vscodevim already has native <code>&lt;C-w&gt;</code> group commands.</li>
+<li>flash <code>s/S/r/R/&lt;C-s&gt;</code>: no equivalent; VS Code lacks label jumps.</li>
+<li><code>&lt;leader&gt;t</code> trim: use <code>"files.trimTrailingWhitespace": true</code> instead.</li>
+<li><code>&lt;leader&gt;u</code> undotree: Timeline view, not mappable usefully.</li>
+<li><code>&lt;leader&gt;ff/fg/fd/fj/fb/fh/fr</code>, <code>&lt;leader&gt;F</code>, <code>&lt;leader&gt;jf</code>: Ctrl+P / search are already native and better.</li>
+<li><code>&lt;leader&gt;hs/hr/hp/hb</code> gitsigns: no gutter-hunk API to map.</li>
+<li><code>&lt;leader&gt;P/p/C/c</code> compile-mode, <code>&lt;leader&gt;a*</code> attempt.nvim, <code>&lt;leader&gt;fi</code> Todos: workflow-specific, no vscodevim equivalent.</li>
+</ul>
+<h2 id="verified">Verified</h2>
+<p>Command ids checked against installed VS Code bundle
+(<code>/usr/share/code/resources/app/out/vs/workbench/workbench.desktop.main.js</code>).
+<code>:nohl</code> and <code>&lt;leader&gt;</code>-prefixed <code>before</code> sequences confirmed in
+<a href="https://github.com/VSCodeVim/Vim/wiki/Remapping-keys">VSCodeVim remapping docs</a>.
+Caveat: <code>&lt;C-Backspace&gt;</code> binding depends on whether vscodevim subscribes to the key
+event (check <code>Vim</code> output panel, <code>handling key=</code> line).</p>
+</section>
+
+<section id="mkdocs-terminal-after-content">
+    
+</section>
+<section id="mkdocs-terminal-revision">
+<br>
+<aside>
+    <p>
+        <small>
+            <i>Page last updated 2026-12-12. </i>
+        </small>
+    </p>
+</aside>
+</section>
+            </main>
+        </div>
+        <hr><footer>
+    <div class="terminal-mkdocs-footer-grid">
+        <div id="terminal-mkdocs-footer-copyright-info">
+             Site built with <a href="http://www.mkdocs.org">MkDocs</a> and <a href="https://github.com/ntno/mkdocs-terminal">Terminal for MkDocs</a>.
+        </div>
+    </div>
+</footer>
+    </div>
+
+    
+    <div class="modal" id="mkdocs_search_modal" tabindex="-1" role="alertdialog" aria-modal="true" aria-labelledby="searchModalLabel">
+    <div class="modal-dialog modal-lg" role="search">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="searchModalLabel">Search</h5>
+                <button type="button" class="close btn btn-default btn-ghost" data-dismiss="modal" aria-label="Close">x</button>
+            </div>
+            <div class="modal-body">
+                <p id="searchInputLabel">Type to start searching</p>
+                <form>
+                    <div class="form-group">
+                        <input type="search" class="form-control" aria-labelledby="searchInputLabel" placeholder="" id="mkdocs-search-query" title="Please enter search terms here">
+                    </div>
+                </form>
+                <div id="mkdocs-search-results" data-no-results-text="No document matches found"></div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+    
+    
+</body>
+
+</html>
